@@ -30,13 +30,13 @@ def get_ontology_terms(pathway=None):
 # Get Ontology Term Names by Pathway
 def get_ontology_term_names(pathway=None):
     df = get_ontology_terms(pathway)
-    return df["name"].dropna().unique().tolist()
+    return df["terms_name"].dropna().unique().tolist()
 
 # ----------------------------------------------------------------------
 # Get Ontology Term IDs by Pathway
 def get_ontology_term_ids(pathway=None):
     df = get_ontology_terms(pathway)
-    return df["id"].dropna().unique().tolist()
+    return df["terms_id"].dropna().unique().tolist()
 
 # ----------------------------------------------------------------------
 # Get Pathways by Ontology Term

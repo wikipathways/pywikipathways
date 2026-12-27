@@ -1,4 +1,5 @@
 import requests
+import pandas
 
 def find_pathways_by_orcid(orcid):
     """Find Pathways By ORCID

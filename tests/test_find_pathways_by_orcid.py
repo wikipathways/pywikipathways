@@ -12,8 +12,8 @@ def test_find_pathways_by_orcid():
     # Test with a query that should return at least one pathway (example from R implementation)
     orcid = '0000-0001-9773-4008'
     result = find_pathways_by_orcid(orcid)
-    # Should return a DataFrame or None (if no network access or no results)
-    assert result is None or len(result) > 0
+    assert len(result) > 0
+    assert result['orcids'].astype(str).str.contains(orcid).all()
     
     # Test with another ORCID format
     orcid = '0000-0002-1234-5678'
@@ -33,19 +33,16 @@ def test_find_pathway_ids_by_orcid():
     """Test the find_pathway_ids_by_orcid function."""
     orcid = '0000-0001-9773-4008'
     result = find_pathway_ids_by_orcid(orcid)
-    # Should return a Series or None
-    assert result is None or hasattr(result, 'name')
+    assert len(result) > 0
 
 def test_find_pathway_names_by_orcid():
     """Test the find_pathway_names_by_orcid function."""
     orcid = '0000-0001-9773-4008'
     result = find_pathway_names_by_orcid(orcid)
-    # Should return a Series or None
-    assert result is None or hasattr(result, 'name')
+    assert len(result) > 0
 
 def test_find_pathway_urls_by_orcid():
     """Test the find_pathway_urls_by_orcid function."""
     orcid = '0000-0001-9773-4008'
     result = find_pathway_urls_by_orcid(orcid)
-    # Should return a Series or None
-    assert result is None or hasattr(result, 'name')
+    assert len(result) > 0

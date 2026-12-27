@@ -5,9 +5,9 @@ from __future__ import annotations
 import csv
 import io
 import re
-import urllib.error
-import urllib.request
 from typing import Iterable, List
+
+import requests
 
 
 _CODE_MAP = {
@@ -76,11 +76,14 @@ def get_xref_list(pathway: str | None = None,
     url = _BASE_URL.format(pathway=pathway)
 
     try:
-        with urllib.request.urlopen(url) as response:
-            raw = response.read().decode("utf-8")
-    except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"Failed to retrieve TSV data ({exc.code}).") from exc
-    except urllib.error.URLError as exc:
+        response = requests.get(url, timeout=30)
+        response.raise_for_status()
+        raw = response.content.decode("utf-8")
+    except requests.HTTPError as exc:
+        raise RuntimeError(
+            f"Failed to retrieve TSV data ({exc.response.status_code})."
+        ) from exc
+    except requests.RequestException as exc:
         raise RuntimeError("Failed to retrieve TSV data (network error).") from exc
 
     column = _CODE_MAP[system_code]
